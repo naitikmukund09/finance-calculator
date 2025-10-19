@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Financial Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="calculater.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-calculator me-2"></i>
+                Indian Financial Calculator
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="list-group calculator-menu">
+                    <a href="#" class="list-group-item list-group-item-action active" data-calculator="emi">
+                        <i class="fas fa-home me-2"></i>EMI Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="sip">
+                        <i class="fas fa-chart-line me-2"></i>SIP Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="fd">
+                        <i class="fas fa-piggy-bank me-2"></i>FD Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="rd">
+                        <i class="fas fa-coins me-2"></i>RD Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="gst">
+                        <i class="fas fa-percentage me-2"></i>GST Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="tax">
+                        <i class="fas fa-file-invoice-dollar me-2"></i>Income Tax Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="ppf">
+                        <i class="fas fa-shield-alt me-2"></i>PPF Calculator
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-calculator="nps">
+                        <i class="fas fa-umbrella me-2"></i>NPS Calculator
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-9">
+                <div class="calculator-container">
+                    <!-- EMI Calculator -->
+                    <div id="emi-calculator" class="calculator-panel">
+                        <h3 class="mb-4"><i class="fas fa-home me-2"></i>EMI Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Loan Amount (₹)</label>
+                                    <input type="number" class="form-control" id="loan-amount" placeholder="500000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Interest Rate (%)</label>
+                                    <input type="number" class="form-control" id="interest-rate" placeholder="8.5" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Loan Tenure (Years)</label>
+                                    <input type="number" class="form-control" id="loan-tenure" placeholder="20">
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateEMI()">Calculate EMI</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Monthly EMI:</span>
+                                        <strong id="emi-result">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Amount:</span>
+                                        <strong id="total-amount">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Interest:</span>
+                                        <strong id="total-interest">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SIP Calculator -->
+                    <div id="sip-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-chart-line me-2"></i>SIP Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Monthly Investment (₹)</label>
+                                    <input type="number" class="form-control" id="sip-amount" placeholder="5000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Expected Return (%)</label>
+                                    <input type="number" class="form-control" id="sip-return" placeholder="12" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Investment Period (Years)</label>
+                                    <input type="number" class="form-control" id="sip-years" placeholder="10">
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateSIP()">Calculate SIP</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Total Investment:</span>
+                                        <strong id="sip-investment">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Expected Returns:</span>
+                                        <strong id="sip-returns">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Value:</span>
+                                        <strong id="sip-total">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FD Calculator -->
+                    <div id="fd-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-piggy-bank me-2"></i>FD Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Principal Amount (₹)</label>
+                                    <input type="number" class="form-control" id="fd-principal" placeholder="100000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Interest Rate (%)</label>
+                                    <input type="number" class="form-control" id="fd-rate" placeholder="6.5" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tenure (Years)</label>
+                                    <input type="number" class="form-control" id="fd-years" placeholder="5">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Compounding Frequency</label>
+                                    <select class="form-select" id="fd-compounding">
+                                        <option value="1">Yearly</option>
+                                        <option value="2">Half-Yearly</option>
+                                        <option value="4">Quarterly</option>
+                                        <option value="12" selected>Monthly</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateFD()">Calculate FD</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Maturity Amount:</span>
+                                        <strong id="fd-maturity">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Interest:</span>
+                                        <strong id="fd-interest">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Effective Yield:</span>
+                                        <strong id="fd-yield">0%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RD Calculator -->
+                    <div id="rd-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-coins me-2"></i>RD Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Monthly Installment (₹)</label>
+                                    <input type="number" class="form-control" id="rd-installment" placeholder="5000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Interest Rate (%)</label>
+                                    <input type="number" class="form-control" id="rd-rate" placeholder="6.0" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tenure (Months)</label>
+                                    <input type="number" class="form-control" id="rd-months" placeholder="60">
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateRD()">Calculate RD</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Maturity Amount:</span>
+                                        <strong id="rd-maturity">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Investment:</span>
+                                        <strong id="rd-investment">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Interest Earned:</span>
+                                        <strong id="rd-interest">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GST Calculator -->
+                    <div id="gst-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-percentage me-2"></i>GST Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Amount (₹)</label>
+                                    <input type="number" class="form-control" id="gst-amount" placeholder="1000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">GST Rate (%)</label>
+                                    <select class="form-select" id="gst-rate">
+                                        <option value="0">0%</option>
+                                        <option value="0.25">0.25%</option>
+                                        <option value="3">3%</option>
+                                        <option value="5">5%</option>
+                                        <option value="12">12%</option>
+                                        <option value="18" selected>18%</option>
+                                        <option value="28">28%</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Calculation Type</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="gst-type" id="gst-exclusive" value="exclusive" checked>
+                                        <label class="form-check-label" for="gst-exclusive">
+                                            Exclusive of GST
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="gst-type" id="gst-inclusive" value="inclusive">
+                                        <label class="form-check-label" for="gst-inclusive">
+                                            Inclusive of GST
+                                        </label>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateGST()">Calculate GST</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Base Amount:</span>
+                                        <strong id="gst-base">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>GST Amount:</span>
+                                        <strong id="gst-amount-result">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Amount:</span>
+                                        <strong id="gst-total">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Income Tax Calculator -->
+                    <div id="tax-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-file-invoice-dollar me-2"></i>Income Tax Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Annual Income (₹)</label>
+                                    <input type="number" class="form-control" id="tax-income" placeholder="1000000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Age Group</label>
+                                    <select class="form-select" id="tax-age">
+                                        <option value="below60">Below 60 years</option>
+                                        <option value="60to80">60 to 80 years</option>
+                                        <option value="above80">Above 80 years</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Deductions under 80C (₹)</label>
+                                    <input type="number" class="form-control" id="tax-80c" placeholder="150000" max="150000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Deductions under 80D (₹)</label>
+                                    <input type="number" class="form-control" id="tax-80d" placeholder="25000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tax Regime</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tax-regime" id="old-regime" value="old" checked>
+                                        <label class="form-check-label" for="old-regime">
+                                            Old Regime
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tax-regime" id="new-regime" value="new">
+                                        <label class="form-check-label" for="new-regime">
+                                            New Regime
+                                        </label>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateTax()">Calculate Tax</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Taxable Income:</span>
+                                        <strong id="taxable-income">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Tax Amount:</span>
+                                        <strong id="tax-amount">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Cess (4%):</span>
+                                        <strong id="tax-cess">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Tax:</span>
+                                        <strong id="total-tax">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Effective Tax Rate:</span>
+                                        <strong id="effective-rate">0%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PPF Calculator -->
+                    <div id="ppf-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-shield-alt me-2"></i>PPF Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Annual Investment (₹)</label>
+                                    <input type="number" class="form-control" id="ppf-amount" placeholder="150000" max="150000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Interest Rate (%)</label>
+                                    <input type="number" class="form-control" id="ppf-rate" placeholder="7.1" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Investment Period (Years)</label>
+                                    <input type="number" class="form-control" id="ppf-years" placeholder="15" min="15" max="30">
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculatePPF()">Calculate PPF</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Total Investment:</span>
+                                        <strong id="ppf-investment">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Total Interest:</span>
+                                        <strong id="ppf-interest">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Maturity Amount:</span>
+                                        <strong id="ppf-maturity">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NPS Calculator -->
+                    <div id="nps-calculator" class="calculator-panel" style="display: none;">
+                        <h3 class="mb-4"><i class="fas fa-umbrella me-2"></i>NPS Calculator</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Monthly Investment (₹)</label>
+                                    <input type="number" class="form-control" id="nps-amount" placeholder="5000">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Expected Return (%)</label>
+                                    <input type="number" class="form-control" id="nps-return" placeholder="10" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Current Age</label>
+                                    <input type="number" class="form-control" id="nps-age" placeholder="30" min="18" max="60">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Annuity Percentage (%)</label>
+                                    <input type="number" class="form-control" id="nps-annuity" placeholder="40" min="40" max="100">
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="calculateNPS()">Calculate NPS</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="result-box">
+                                    <h5>Results</h5>
+                                    <div class="result-item">
+                                        <span>Total Investment:</span>
+                                        <strong id="nps-investment">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Corpus at 60:</span>
+                                        <strong id="nps-corpus">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Lump Sum Amount:</span>
+                                        <strong id="nps-lumpsum">₹0</strong>
+                                    </div>
+                                    <div class="result-item">
+                                        <span>Monthly Pension:</span>
+                                        <strong id="nps-pension">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="calculater.js"></script>
+</body>
+</html>
